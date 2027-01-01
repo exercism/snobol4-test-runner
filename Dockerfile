@@ -5,7 +5,7 @@
 # Build CSNOBOL4 from source: Phil Budne's current source with https://github.com/philbudne/csnobol4/pull/6, whose
 # json.sno the runner needs. Once that is merged, change the repository and the commit to his; once a release has it,
 # build that release and drop the bootstrap.
-FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS build
+FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS build
 
 ARG CSNOBOL4_REPO=https://github.com/snobol4ever/csnobol4.git
 # The head of branch json-fixes.
@@ -36,7 +36,7 @@ RUN git init -q && \
     make install
 
 # Only the interpreter and its library (bq.sno for every test.sno, json.sno for the runner) go into the final image.
-FROM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 
 COPY --from=build /usr/local/bin/snobol4 /usr/local/bin/snobol4
 COPY --from=build /usr/local/lib/snobol4 /usr/local/lib/snobol4
